@@ -23,13 +23,16 @@ function lesson(s){
 const [id,y,t,n,c,sets]=s
 app.innerHTML=`<section class="reader"><div class="row"><a href="#catalogue">← All sessions</a><button onclick="window.print()">Print / Save PDF</button></div><small>Session ${id} · ${year(y)}</small><h1>${t}</h1><article>${n.map(p=>'<p>'+p+'</p>').join('')}</article>
 <h2>Case discussion</h2>${c.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}
-${id==='05'?'<p class="muted">Further reading · <a href="https://www.shippai.org/fkd/en/cfen/CB1011020.html">Liberty ships</a> · <a href="https://www.faa.gov/sites/faa.gov/files/2022-10/G-ALYP_Report_0.pdf">Comet inquiry</a></p>':''}
+<aside class="sources" id="references"><h2>Sources and further reading</h2>
+<p><strong>Class material</strong> · ${sources[id][0]}</p>
+<p class="muted">These supporting references were added after the lesson was prepared.</p>
+<ul>${sources[id][1].map(([key,topic])=>{const [title,url]=publications[key];return `<li><strong>${topic}</strong><br><a href="${url}" target="_blank" rel="noopener noreferrer">${title}</a></li>`}).join('')}</ul></aside>
 <div class="practice"><h2>Test your understanding</h2><p>Self-assessment only. Your score stays on this page.</p>${sets.map(i=>`<a class="btn" href="#quiz-${i}">${setName(i)} · ${quizzes[i].length} questions →</a>`).join('')}</div></section>`
 }
 function quiz(i){
 const [id,y,title]=sessions.find(s=>s[5].includes(i)&&!['01','02','03'].includes(s[0]))
 const qs=quizzes[i],points=i===8?1:2
-app.innerHTML=`<section class="reader"><a href="#${id}">← Session ${id} notes</a><small>Practice · ${setName(i)}</small><h1>${title}</h1><p>${qs.length} questions × ${points} mark${points===1?'':'s'} · Choose one answer per question. Scores are private and unsaved.</p><div id="score" role="status"></div><form>${qs.map(([q,opts],j)=>{
+app.innerHTML=`<section class="reader"><a href="#${id}">← Session ${id} notes</a><small>Practice · ${setName(i)}</small><h1>${title}</h1><p>${qs.length} questions × ${points} mark${points===1?'':'s'} · Choose one answer per question. Scores are private and unsaved.</p><p class="muted origin">${quizSource(i)} <a target="_blank" rel="noopener" href="#${id}-references">Session references</a></p><div id="score" role="status"></div><form>${qs.map(([q,opts],j)=>{
 const order=[0,1,2,3];for(let k=3;k;k--){const r=Math.floor(Math.random()*(k+1));[order[k],order[r]]=[order[r],order[k]]}
 return `<fieldset aria-labelledby="q${j}"><p id="q${j}">${j+1}. ${q}</p>${order.map(k=>`<label><input type="radio" required name="a${j}" value="${k}">${opts[k]}</label>`).join('')}<div></div></fieldset>`
 }).join('')}<button class="active">Check answers</button></form><a class="btn" href="#practice">All quizzes</a></section>`
@@ -54,11 +57,11 @@ let closed=[]
 onbeforeprint=()=>{closed=[...app.querySelectorAll('details:not([open])')];closed.forEach(d=>d.open=true)}
 onafterprint=()=>closed.forEach(d=>d.open=false)
 function route(){
-const id=location.hash.slice(1),s=sessions.find(x=>x[0]===id)
+const id=location.hash.slice(1),s=sessions.find(x=>x[0]===id.replace(/-references$/,''))
 if(s)lesson(s)
 else if(/^quiz-\d+$/.test(id)&&quizzes[+id.slice(5)])quiz(+id.slice(5))
 else home(id==='practice')
 document.title=(app.querySelector('h1').innerText.replace(/\n/g,' '))+' · JJCET'
-scrollTo(0,0);if(['catalogue','practice'].includes(id))document.querySelector('#catalogue').scrollIntoView()
+scrollTo(0,0);if(s&&id.endsWith('-references'))document.querySelector('#references').scrollIntoView();if(['catalogue','practice'].includes(id))document.querySelector('#catalogue').scrollIntoView()
 }
 onhashchange=route;route()

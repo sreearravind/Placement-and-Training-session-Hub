@@ -1493,3 +1493,9 @@ const quizzes = [
   ]
  ]
 ]
+// Original prompts are from the JJCET training quizzes. No response data is included.
+function quizSource(i){
+ return i===8
+ ? 'Session 04 uses the original Google Forms script questions, choices and feedback.'
+ : 'The questions come from the JJCET class quiz. Answer choices and keys were reconstructed for practice.'
+}

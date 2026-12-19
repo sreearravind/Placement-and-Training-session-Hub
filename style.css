@@ -4,3 +4,9 @@
 @media(max-width:620px){.grid{grid-template-columns:1fr}nav,section,footer,.hero>div{padding-inline:17px}nav{gap:15px;font-size:14px;height:64px}.brand span{display:none}.hero svg{opacity:.19;width:75%;right:-20%}.hero h1,.hero p,.hero small{max-width:100%}.hero h1{font-size:37px}.filters button,button{font-size:14px;padding:10px}.row input{width:100%}.card,article,fieldset{padding:17px}.reader{padding-top:19px}}
 @media print{nav,footer,button,.btn,.reader>.row,.practice{display:none}body{background:white;color:black}article,details{border:none;padding:0}details{break-inside:avoid}section{padding:0}}
 @media print{body{font-size:10.5pt;line-height:1.38}.reader h1{font-size:22pt;margin:8px 0}.reader h2{font-size:16pt;margin:13px 0}article p+p,details p{margin-top:6px}.reader small{margin:0}details{margin:9px 0}}
+.sources{border-top:2px solid #c7d9e9;margin-top:28px;font-size:15px;overflow-wrap:anywhere}
+.sources p+p,.origin{margin-top:10px}
+.sources ul{padding-left:20px}
+.sources li{margin:12px 0;break-inside:avoid}
+.sources a,.origin a{text-decoration:underline;text-underline-offset:3px}
+@media print{.sources{font-size:9pt;margin-top:14px}.sources li{margin:6px 0}.sources h2,.sources p{break-after:avoid}.sources a::after{content:" (" attr(href) ")";font-size:8pt;color:#333}.sources .muted{font-size:9pt}}

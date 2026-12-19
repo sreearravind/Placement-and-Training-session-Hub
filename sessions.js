@@ -68,3 +68,113 @@ const sessions = [
 'Timers track elapsed time. Counters count events such as rising edges. Interlocks prevent a sequence from proceeding unless required conditions hold. These examples illustrate logic only. Actual machinery requires independently validated safety functions.'
 ],[['Sorting conveyor · How can a controller separate metal parts?','An inductive sensor detects metal. Track travel to the sorting station before commanding a diverter. Check the position if belt speed varies.'],['Drilling machine · Can the spindle start with a part present and clamp unconfirmed?','The process condition is part present AND clamp confirmed. With inputs 1 and 0 the result is 0.'],['Hydraulic press · When should a ten-second dwell begin?','Begin timing when the required pressure is confirmed. Define the response to loss of confirmation separately.'],['Furnace · What if either temperature or vibration is excessive?','Scale the analog signal into engineering units. Combine the two high-condition flags with OR to request an alarm.'],['Bearing assembly · How can a box receive 100 pieces?','Count one rising edge per part. At the preset, request a stop. Account for parts already in transit and reset only for a new box.'],['Cooling pump · What if the command is on but flow is absent?','A command alone cannot confirm flow. Compare flow feedback with the expected state and flag a discrepancy after the permitted start interval.']], [0]]
 ]
+
+// Supporting reading added after the teaching materials were prepared.
+// Each identifier maps to a publication and its public URL.
+const publications = {
+  "0": [
+    "Penn State · MATSE 81, Lesson 10, Synthesis, Fabrication, and Processing of Materials",
+    "https://courses.ems.psu.edu/matse81/book/export/html/2180"
+  ],
+  "1": [
+    "Penn State · MATSE 81, Lesson 1, Materials Classification",
+    "https://courses.ems.psu.edu/matse81/book/export/html/2069"
+  ],
+  "2": [
+    "ASQ · Quality Assurance vs Quality Control",
+    "https://asq.org/quality-resources/quality-assurance-vs-control"
+  ],
+  "4": [
+    "NPTEL · Automation & Controls, Module 1, Introduction (PDF)",
+    "https://archive.nptel.ac.in/content/storage2/courses/112102011/downloads/faq%20of%20module%201.pdf"
+  ],
+  "5": [
+    "OMRON · Technical Explanation for Proximity Sensors (PDF)",
+    "https://www.ia.omron.com/data_pdf/guide/41/proximity_tg_e_6_1_1%28overview%29.pdf"
+  ],
+  "7": [
+    "NPTEL · Metal Casting, Lecture 15, Casting Defects",
+    "https://archive.nptel.ac.in/content/storage2/courses/112107144/metalcasting/lecture15.htm"
+  ],
+  "8": [
+    "Instron · Test Types",
+    "https://instron.com/en/resources/test-types/"
+  ],
+  "9": [
+    "IBM Redbooks · High Availability in WebSphere Messaging Solutions, §1.1 (PDF, p. 20)",
+    "https://www.redbooks.ibm.com/redbooks/pdfs/sg247839.pdf#page=20"
+  ],
+  "10": [
+    "U.S. Department of Energy · Operations & Maintenance Best Practices, Release 3.0, Ch. 6 (PDF)",
+    "https://www1.eere.energy.gov/femp/pdfs/om_6.pdf"
+  ],
+  "11": [
+    "H. K. D. H. Bhadeshia · Metallurgy of Engineering Materials, University of Cambridge",
+    "https://www.phase-trans.msm.cam.ac.uk/2026/CI-SG.html"
+  ],
+  "12": [
+    "American Society for Nondestructive Testing · What Is NDT?",
+    "https://www.asnt.org/what-is-nondestructive-testing"
+  ],
+  "13": [
+    "TWI · Production of Defective Welds",
+    "https://www.twi-global.com/what-we-do/services-and-support/technical-support/welding-engineering/production-of-defective-welds"
+  ],
+  "15": [
+    "Y. Liu et al. (2025) · Thermomechanical Fatigue Behavior of Gray Cast Iron in Brake Rotors, SAE 2025-01-8319 (abstract)",
+    "https://saemobilus.sae.org/papers/thermomechanical-fatigue-behavior-gray-cast-iron-brake-rotors-2025-01-8319"
+  ],
+  "16": [
+    "The Open University · Introduction to Polymers, §6.3, Materials Selection",
+    "https://www.open.edu/openlearn/science-maths-technology/chemistry/introduction-polymers/content-section-6.3"
+  ],
+  "17": [
+    "Failure Knowledge Database · Brittle Fracture of Liberty Ships, CB1011020",
+    "https://www.shippai.org/fkd/en/cfen/CB1011020.html"
+  ],
+  "18": [
+    "Court of Inquiry · Report on the Comet G-ALYP and G-ALYY accidents (FAA archive, PDF)",
+    "https://www.faa.gov/sites/faa.gov/files/2022-10/G-ALYP_Report_0.pdf"
+  ],
+  "19": [
+    "Control.com · Basics of Programmable Logic Controllers (PLCs)",
+    "https://control.com/textbook/programmable-logic-controllers/"
+  ],
+  "20": [
+    "NIST/SEMATECH · e-Handbook of Statistical Methods, §8.1.2.4, Bathtub Curve",
+    "https://itl.nist.gov/div898/handbook/apr/section1/apr124.htm"
+  ],
+  "21": [
+    "NI · How Can I Scale My 4–20 mA Sensor Data?",
+    "https://knowledge.ni.com/KnowledgeArticleDetails?id=kA00Z000000PASfSAO"
+  ],
+  "22": [
+    "AutomationDirect · PLC Ladder Logic tutorial (PDF, pp. 9–10)",
+    "https://www.automationdirect.com/resources/microsites/videos/take_aways/VID_L_PLC_001.pdf#page=9"
+  ]
+}
+
+const sources = {
+ '01':['Summary of the opening JJCET industry discussion and the Session 04 review questions. The shaft investigation is a classroom exercise.',[
+ [0,'Processing and performance'],[2,'Quality responsibilities']]],
+ '02':['Summary of the JJCET materials classification lesson and Session 04 application questions. The component comparisons are teaching examples.',[
+ [1,'Material families'],[16,'Choosing materials for a service environment']]],
+ '03':['Summary of the JJCET iron and steel lesson and the alloying and cast iron questions in Session 04. The gear example illustrates selection criteria.',[
+ [11,'Cast iron microstructures and alloy steels'],[0,'How processing affects properties']]],
+ '04':['Review of Sessions 01–03 based on the original Metallurgy Session 4 Google Forms script. The cold-service bracket is a practice scenario.',[
+ [11,'Metallurgy review'],[8,'How mechanical tests differ'],[16,'Material selection']]],
+ '05':['Adapted from the Session 05 classroom discussion and quiz Sets A and B. The ship and aircraft cases summarise historical investigations. The brake disc is a teaching scenario based on a general failure mechanism.',[
+ [17,'Liberty ships • low-temperature fracture'],[18,'Comet • cabin pressure cycling and structural failure'],[15,'Brake discs • thermal cycling and fatigue']]],
+ '06':['Reconstructed from Session 06 quiz topics and the NDT discussion. The inspection examples are classroom exercises. Actual acceptance criteria depend on the applicable specification.',[
+ [8,'Mechanical testing'],[12,'NDT methods and applications'],[2,'Quality assurance and control']]],
+ '07':['Adapted from the Session 07 manufacturing defects lesson and quiz. The foundry and weld investigations are illustrative exercises.',[
+ [7,'Gas and shrinkage defects'],[13,'Weld imperfections'],[12,'Choosing an inspection method']]],
+ '08':['Adapted from the Session 08 maintenance notes and quiz. The operating hours and repair times are practice data. The five scenarios illustrate diagnostic reasoning.',[
+ [10,'Vibration monitoring and lubricant analysis'],[9,'Availability equation for a repairable system'],[20,'Failure rate over time']]],
+ '09A':['Adapted from the Session 09A industrial automation lesson and quiz. The welding, bottling and door examples illustrate control sequences.',[
+ [4,'Automation categories and applications'],[19,'Sensors, controllers and actuators']]],
+ '09B':['Adapted from the JJCET handout “Session 09B — Industrial Sensors and Instrumentation” and the matching quiz. The 12 mA calculation and five applications come from the handout.',[
+ [5,'Inductive and capacitive detection'],[21,'Converting current to engineering units']]],
+ '10A':['Adapted from the Session 10A PLC fundamentals notes and quiz. The machine sequences are simplified classroom exercises for logic practice.',[
+ [19,'PLC architecture and I/O'],[22,'Ladder logic and timer examples'],[21,'Analog signal scaling']]]
+}
